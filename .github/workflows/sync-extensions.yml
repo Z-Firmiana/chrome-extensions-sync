@@ -1,0 +1,30 @@
+name: Sync Chrome Extensions
+
+on:
+  schedule:
+    # 每天 UTC 04:00（北京时间 12:00）自动运行
+    - cron: '0 4 * * *'
+  workflow_dispatch: # 支持手动触发
+
+permissions:
+  contents: write # 允许 workflow 推送提交到仓库
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update extensions
+        run: python3 scripts/update_extensions.py
+
+      - name: Commit and push
+        if: env.extensions_changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extensions/ versions.json
+          git commit -m "chore: update chrome extensions $(date -u +%Y-%m-%d)"
+          git push
