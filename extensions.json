@@ -1,7 +1,6 @@
 {
   "chrome_version": "120.0",
   "extensions": [
-    "https://chromewebstore.google.com/detail/ab-download-manager-browse/bbobopahenonfdgjgaleledndnnfhooj",
-    "https://chromewebstore.google.com/detail/nngceckbapebfimnlniiiahkandclblb"
+    "https://chromewebstore.google.com/detail/ab-download-manager-browse/bbobopahenonfdgjgaleledndnnfhooj"
   ]
 }
